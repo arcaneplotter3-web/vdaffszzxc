@@ -1,0 +1,48 @@
+33:  Settings,
+95:  OverlaySettings,
+3900:                            <Settings className="w-6 h-6 text-[#38bdf8] relative z-10 animate-spin-slow" />
+3917:                          <h3 className="text-sm font-black text-white uppercase tracking-widest">Settings</h3>
+4013:                        <Settings className="w-4 h-4 text-[#fbbf24]" />
+4168:                         Document Settings
+4770:                                onSettings={() => {
+7360:    onSettings,
+7370:    onSettings?: () => void;
+8692:                  if (isEditMode && onSettings) {
+8694:                    onSettings();
+9903:                if (isEditMode && onSettings) {
+9905:                  onSettings();
+10469:                    <Settings className="w-4 h-4" />
+10482:                    <Settings className="w-4 h-4" /> Configure Prompt Generator
+11042:  const [overlaySettings, setOverlaySettings] = useState<OverlaySettings>(() => {
+11043:    const saved = localStorage.getItem("pdfAugmentOverlaySettings");
+11058:    localStorage.setItem("pdfAugmentOverlaySettings", JSON.stringify(overlaySettings));
+11059:  }, [overlaySettings]);
+11071:  const [showSettings, setShowSettings] = useState(false);
+11558:        const settings = ${JSON.stringify(overlaySettings)};
+12191:              onClick={() => setShowSettings(!showSettings)}
+12192:              className={`p-2 rounded-xl transition-all ${showSettings ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/20" : "hover:bg-slate-100 dark:hover:bg-slate-800"}`}
+12194:              <Settings className="w-5 h-5" />
+12198:              {showSettings && (
+12208:                        Visual Settings
+12211:                        onClick={() => setShowSettings(false)}
+12244:                            setOverlaySettings((s) => ({
+12248:                            if (overlaySettings.enableTools)
+12251:                          className={`w-10 h-6 rounded-full transition-colors relative ${overlaySettings.enableTools ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-800"}`}
+12254:                            className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${overlaySettings.enableTools ? "left-5" : "left-1"}`}
+12265:                            const newValue = !overlaySettings.readerMode;
+12266:                            setOverlaySettings((s) => ({
+12272:                          className={`w-10 h-6 rounded-full transition-colors relative ${overlaySettings.readerMode ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-800"}`}
+12275:                            className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${overlaySettings.readerMode ? "left-5" : "left-1"}`}
+12286:                            setOverlaySettings((s) => ({
+12291:                          className={`w-10 h-6 rounded-full transition-colors relative ${overlaySettings.showIcons ? "bg-emerald-500" : "bg-slate-200 dark:bg-slate-800"}`}
+12294:                            className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${overlaySettings.showIcons ? "left-5" : "left-1"}`}
+12305:                            {Math.round(overlaySettings.lineOpacity * 100)}%
+12313:                          value={overlaySettings.lineOpacity}
+12315:                            setOverlaySettings((s) => ({
+12330:                            {overlaySettings.lineHeight}px
+12338:                          value={overlaySettings.lineHeight}
+12340:                            setOverlaySettings((s) => ({
+12390:      {overlaySettings.readerMode && (
+12443:      {overlaySettings.enableTools !== false && (
+12616:                settings={overlaySettings}
+13596:  settings: OverlaySettings;

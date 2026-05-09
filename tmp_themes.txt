@@ -1,0 +1,45 @@
+2084:  const activeColorThemes = colorThemes;
+2085:  const theme = activeColorThemes[themeColor];
+2766:  const activeColorThemes =
+3935:                            className={`export-color-btn w-10 h-10 rounded-full flex items-center justify-center text-[10px] font-black text-white shadow-md transition-transform hover:scale-110 active:scale-95 ${activeColorThemes[color].swatch} group-[.visual-liquid-glass]/liquid-glass:!bg-opacity-100 group-[.visual-liquid-glass]/liquid-glass:ring-1 group-[.visual-liquid-glass]/liquid-glass:ring-white/20`}
+3969:                          className={`export-color-btn w-7 h-7 rounded-full transition-all hover:scale-110 hover:ring-2 hover:ring-offset-2 hover:ring-slate-300 dark:hover:ring-slate-700 ${activeColorThemes[color].swatch} group-[.visual-liquid-glass]/liquid-glass:!bg-opacity-100 group-[.visual-liquid-glass]/liquid-glass:ring-1 group-[.visual-liquid-glass]/liquid-glass:ring-white/20`}
+4433:              const activeColorThemes = pdfTheme === "brutalist" ? brutalistColorThemes : colorThemes;
+4434:              let t = { ...activeColorThemes[baseTheme] };
+4438:                const startT = activeColorThemes[startColor];
+4439:                const endT = activeColorThemes[endColor];
+4825:  const activeColorThemes = colorThemes;
+4826:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5211:  const activeColorThemes = colorThemes;
+5212:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5292:  const activeColorThemes = colorThemes;
+5293:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5374:  const activeColorThemes = colorThemes;
+5375:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5432:  const activeColorThemes = colorThemes;
+5433:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5544:  const activeColorThemes = colorThemes;
+5545:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5717:  const activeColorThemes = colorThemes;
+5718:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5862:  const activeColorThemes = colorThemes;
+5863:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5962:  const activeColorThemes = colorThemes;
+5963:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6104:  const activeColorThemes = colorThemes;
+6105:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6219:  const activeColorThemes = colorThemes;
+6220:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6326:  const activeColorThemes = colorThemes;
+6327:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6414:  const activeColorThemes = colorThemes;
+6415:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6524:  const activeColorThemes = colorThemes;
+6525:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6685:  const activeColorThemes = colorThemes;
+6688:      : activeColorThemes[theme as keyof typeof activeColorThemes];
+7197:    const activeColorThemes = colorThemes;
+7198:    const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+7332:  const activeColorThemes = colorThemes;
+7333:    const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+7375:  const activeColorThemes = colorThemes;
+7376:    const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];

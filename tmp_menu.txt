@@ -1,0 +1,505 @@
+<AnimatePresence>
+              {showMenu && (
+                <motion.div
+                  id="export-menu-dropdown"
+                  initial={isOverlayMode ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 10 }}
+                  animate={isOverlayMode ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+                  exit={isOverlayMode ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 10 }}
+                  onClick={(e) => {
+                    if (isOverlayMode && e.target === e.currentTarget) setShowMenu(false);
+                  }}
+                  className={isOverlayMode 
+                    ? `fixed inset-0 z-[1000] flex items-center justify-center p-4 sm:p-8 ${appTheme === 'arcane' ? 'bg-[#020617]/95 backdrop-blur-xl' : 'bg-slate-900/40 dark:bg-black/60 backdrop-blur-md'} transition-all` 
+                    : "absolute right-0 sm:-right-4 mt-2 w-[calc(100vw-3rem)] sm:w-80 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 py-6 z-[250] overflow-y-auto max-h-[75vh] origin-top-right custom-scrollbar group-[.visual-liquid-glass]/liquid-glass:!bg-slate-900/60 group-[.visual-liquid-glass]/liquid-glass:backdrop-blur-3xl group-[.visual-liquid-glass]/liquid-glass:border-white/20 group-[.visual-liquid-glass]/liquid-glass:shadow-[0_40px_100px_rgba(0,0,0,0.6)]"
+                  }
+                >
+                  <div className={
+                    appTheme === 'arcane' 
+                    ? "w-full max-w-2xl bg-[#0f172a] border-2 border-[#fbbf24]/50 shadow-[0_0_100px_rgba(56,189,248,0.2)] rounded-[32px] sm:rounded-[48px] relative overflow-hidden flex flex-col max-h-[90vh] transition-all border-glow-arcane" 
+                    : appTheme === 'liquid-glass'
+                    ? "w-full max-w-lg bg-white/20 dark:bg-slate-900/60 backdrop-blur-3xl border border-white/20 shadow-[0_40px_100px_rgba(0,0,0,0.6)] rounded-[32px] relative overflow-hidden flex flex-col max-h-[90vh] py-6 transition-all"
+                    : "contents"
+                  }>
+                    {appTheme === 'arcane' && (
+                      <div className="flex items-center justify-between px-8 py-6 border-b border-[#334155]/50 bg-[#1e293b]/30">
+                        <div className="flex items-center gap-4">
+                          <div className="w-12 h-12 rounded-2xl bg-[#38bdf8]/10 flex items-center justify-center border border-[#38bdf8]/30 relative overflow-hidden group">
+                            <div className="absolute inset-0 bg-gradient-to-tr from-[#38bdf8]/20 to-transparent animate-pulse" />
+                            <Settings className="w-6 h-6 text-[#38bdf8] relative z-10 animate-spin-slow" />
+                          </div>
+                          <div>
+                            <h3 className="text-base font-black text-[#fbbf24] uppercase tracking-[0.3em] font-mono leading-none mb-1">Hexcore Protocols</h3>
+                          </div>
+                        </div>
+                        <button 
+                          onClick={() => setShowMenu(false)}
+                          className="w-10 h-10 flex items-center justify-center rounded-2xl hover:bg-rose-500/10 text-[#475569] hover:text-rose-400 transition-all border border-[#334155] hover:border-rose-500/30 group"
+                        >
+                          <X className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
+                        </button>
+                      </div>
+                    )}
+                    <div className={isOverlayMode ? "overflow-y-auto custom-scrollbar flex-1 p-2 sm:p-4" : "contents"}>
+                      {appTheme === 'liquid-glass' && (
+                        <div className="flex items-center justify-between px-6 pb-4 border-b border-white/10 mb-2">
+                          <h3 className="text-sm font-black text-white uppercase tracking-widest">Settings</h3>
+                          <button 
+                            onClick={() => setShowMenu(false)}
+                            className="p-2 hover:bg-white/10 rounded-full text-white/60 hover:text-white transition-colors"
+                          >
+                            <X className="w-5 h-5" />
+                          </button>
+                        </div>
+                      )}
+                      <div className="px-6 py-2 border-b border-slate-100 dark:border-slate-800 mb-2 group-[.visual-liquid-glass]/liquid-glass:border-white/10">
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 group-[.visual-liquid-glass]/liquid-glass:text-white/40">
+                      Selected Sequence
+                    </p>
+                    <div id="export-color-list" className="flex flex-wrap gap-3 mb-4">
+                      {colorSequence.map((color, idx) => (
+                        <div key={`${color}-${idx}`} className="relative group/color">
+                          <button 
+                            onClick={() => removeColorFromSequence(idx)}
+                            className={`export-color-btn w-10 h-10 rounded-full flex items-center justify-center text-[10px] font-black text-white shadow-md transition-transform hover:scale-110 active:scale-95 ${activeColorThemes[color].swatch} group-[.visual-liquid-glass]/liquid-glass:!bg-opacity-100 group-[.visual-liquid-glass]/liquid-glass:ring-1 group-[.visual-liquid-glass]/liquid-glass:ring-white/20`}
+                            title="Click to remove"
+                          >
+                            {idx + 1}
+                            <div className={`absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 ${appTheme === 'arcane' ? 'group-hover/color:opacity-100' : 'group-hover/color:opacity-100'} transition-opacity`}>
+                              <X className="w-4 h-4 text-white" />
+                            </div>
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 group-[.visual-liquid-glass]/liquid-glass:text-white/40">
+                      Export Theme
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {(["modern", "brutalist"] as PdfTheme[]).map((t) => (
+                        <button
+                          key={t}
+                          onClick={() => setPdfTheme && setPdfTheme(t)}
+                          className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${pdfTheme === t ? "bg-indigo-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200"} group-[.visual-liquid-glass]/liquid-glass:!bg-white/5 group-[.visual-liquid-glass]/liquid-glass:!border group-[.visual-liquid-glass]/liquid-glass:!border-white/10 group-[.visual-liquid-glass]/liquid-glass:!text-white/60 group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!bg-white group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!text-indigo-900 group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!border-white group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!shadow-xl`}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 group-[.visual-liquid-glass]/liquid-glass:text-white/40">
+                      Add to Sequence
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {availableColors.map((color) => (
+                        <button
+                          key={color}
+                          data-color={color}
+                          onClick={() => addColorToSequence(color)}
+                          className={`export-color-btn w-7 h-7 rounded-full transition-all hover:scale-110 hover:ring-2 hover:ring-offset-2 hover:ring-slate-300 dark:hover:ring-slate-700 ${activeColorThemes[color].swatch} group-[.visual-liquid-glass]/liquid-glass:!bg-opacity-100 group-[.visual-liquid-glass]/liquid-glass:ring-1 group-[.visual-liquid-glass]/liquid-glass:ring-white/20`}
+                          title={`Add ${color}`}
+                        />
+                      ))}
+                      {customColorPool.map((color) => {
+                        const hex = color.replace('custom-', '#');
+                        return (
+                          <button
+                            key={color}
+                            data-color={color}
+                            onClick={() => addColorToSequence(color)}
+                            className={`export-color-btn w-7 h-7 rounded-full transition-all hover:scale-110 hover:ring-2 hover:ring-offset-2 hover:ring-slate-300 dark:hover:ring-slate-700`}
+                            style={{ backgroundColor: hex }}
+                            title={`Add custom color ${hex}`}
+                          />
+                        );
+                      })}
+                      <label className="export-color-btn w-7 h-7 rounded-full transition-all hover:scale-110 border-2 border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center cursor-pointer overflow-hidden relative" title="Add new custom color">
+                          <Plus className="w-4 h-4 text-slate-400" />
+                          <input type="color" className="absolute opacity-0 w-[200%] h-[200%] z-10 cursor-pointer" onChange={(e) => {
+                            const newHex = e.target.value.substring(1);
+                            const cName = `custom-${newHex}`;
+                            if (!customColorPool.includes(cName)) {
+                              setCustomColorPool(p => [...p, cName]);
+                            }
+                            addColorToSequence(cName);
+                          }} />
+                      </label>
+                    </div>
+                    <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800">
+                      <button
+                        onClick={() => onSavePdf && onSavePdf(documents)}
+                        className="w-full flex items-center justify-center gap-2 py-3 bg-emerald-600 text-white rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-lg shadow-emerald-500/20 hover:scale-105 transition-all"
+                      >
+                        <Save className="w-4 h-4" /> Save PDF to Library
+                      </button>
+                    </div>
+                  </div>
+                  {appTheme === 'arcane' ? (
+                    <div className="px-6 py-4 border-b border-slate-800 bg-[#0f172a] mb-2 rounded-xl border border-[#fbbf24] shadow-[0_0_15px_rgba(56,189,248,0.2)] mx-2 relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-[#38bdf8] opacity-10 rounded-full blur-2xl pointer-events-none" />
+                      <div className="absolute bottom-0 left-0 w-16 h-16 bg-[#fbbf24] opacity-10 rounded-full blur-2xl pointer-events-none" />
+                      
+                      <div className="flex items-center gap-2 mb-4 border-b border-[#475569] pb-2">
+                        <Settings className="w-4 h-4 text-[#fbbf24]" />
+                        <p className="text-[10px] font-black text-[#38bdf8] uppercase tracking-widest font-mono">
+                          Hexcore Configs
+                        </p>
+                      </div>
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center">
+                          <span className="text-xs font-bold text-[#cbd5e1] font-mono">
+                            Zoom Matrix
+                          </span>
+                          <span
+                            id="export-zoom-text"
+                            className="text-xs font-black text-[#fbbf24] font-mono"
+                          >
+                            {zoom}%
+                          </span>
+                        </div>
+                        <input
+                          id="export-zoom-slider"
+                          type="range"
+                          min="25"
+                          max="400"
+                          value={zoom}
+                          onChange={(e) => setZoom(parseInt(e.target.value))}
+                          className="w-full h-2 bg-[#1e293b] rounded-none appearance-none cursor-pointer accent-[#fbbf24] border border-[#475569]"
+                        />
+
+                        <div className="flex items-center justify-between pt-3 border-t border-[#334155]">
+                          <span className="text-xs font-bold text-[#cbd5e1] font-mono">Link Index (TOC)</span>
+                          <button 
+                            onClick={() => setIncludeToc(!includeToc)}
+                            className={`w-8 h-4 rounded-none transition-colors relative border ${includeToc ? 'bg-[#38bdf8]/20 border-[#38bdf8]' : 'bg-[#0f172a] border-[#475569]'}`}
+                          >
+                            <motion.div 
+                              animate={{ x: includeToc ? 18 : 2 }}
+                              className={`absolute top-0.5 w-2.5 h-2.5 rounded-none shadow-[0_0_5px_rgba(56,189,248,0.5)] ${includeToc ? 'bg-[#38bdf8]' : 'bg-[#475569]'}`}
+                            />
+                          </button>
+                        </div>
+
+                        <div className="pt-3 border-t border-[#334155]">
+                          <div className="flex flex-col">
+                            <span className="text-xs font-bold text-[#cbd5e1] font-mono">Override Font</span>
+                            <span className="text-[9px] text-[#94a3b8] font-medium tracking-tight mt-1 mb-2">Inject custom typography</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                              <input
+                                type="file"
+                                accept=".ttf,.otf,.woff,.woff2"
+                                className="hidden"
+                                id="doc-font-upload"
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) {
+                                    const reader = new FileReader();
+                                    reader.onloadend = () => {
+                                      setUploadedPdfFont({
+                                        name: file.name.split('.')[0],
+                                        dataUrl: reader.result as string,
+                                        fontFamilyName: `CustomFont_${Date.now()}`
+                                      });
+                                    };
+                                    reader.readAsDataURL(file);
+                                  }
+                                }}
+                              />
+                              <label
+                                htmlFor="doc-font-upload"
+                                className="flex-1 text-center py-2 bg-[#fbbf24]/10 text-[#fbbf24] border border-[#fbbf24]/50 rounded-none font-bold text-[10px] uppercase tracking-wider cursor-pointer hover:bg-[#fbbf24]/20 transition-colors shadow-[0_0_10px_rgba(251,191,36,0.1)] inset-0"
+                              >
+                                Upload Font
+                              </label>
+                              {uploadedPdfFont && (
+                                  <button
+                                    onClick={() => setUploadedPdfFont(null)}
+                                    className="p-2 text-rose-400 bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 rounded-none transition-colors"
+                                    title="Remove custom font"
+                                  >
+                                    <X className="w-4 h-4" />
+                                  </button>
+                              )}
+                          </div>
+                          {uploadedPdfFont && (
+                              <p className="text-[10px] text-[#38bdf8] font-medium mt-2 truncate font-mono">
+                                  Active: {uploadedPdfFont.name}
+                              </p>
+                          )}
+                        </div>
+                        
+                        <div className="flex items-center justify-between pt-3 border-t border-[#334155]">
+                          <span className="text-xs font-bold text-[#cbd5e1] font-mono">Shielding (Cover)</span>
+                          <button 
+                            onClick={() => setIncludeCover(!includeCover)}
+                            className={`w-8 h-4 rounded-none transition-colors relative border ${includeCover ? 'bg-[#fbbf24]/20 border-[#fbbf24]' : 'bg-[#0f172a] border-[#475569]'}`}
+                          >
+                            <motion.div 
+                              animate={{ x: includeCover ? 18 : 2 }}
+                              className={`absolute top-0.5 w-2.5 h-2.5 rounded-none shadow-[0_0_5px_rgba(251,191,36,0.5)] ${includeCover ? 'bg-[#fbbf24]' : 'bg-[#475569]'}`}
+                            />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center justify-between pt-3 border-t border-[#334155]">
+                          <div className="flex flex-col">
+                            <span className="text-xs font-bold text-[#cbd5e1] font-mono">Gradient Mode</span>
+                            <span className="text-[9px] text-[#94a3b8] font-medium tracking-tight">Combine sequence colors</span>
+                          </div>
+                          <button 
+                            onClick={() => setEnableGradients(!enableGradients)}
+                            className={`w-8 h-4 rounded-none transition-colors relative border ${enableGradients ? 'bg-[#38bdf8]/20 border-[#38bdf8]' : 'bg-[#0f172a] border-[#475569]'}`}
+                          >
+                            <motion.div 
+                              animate={{ x: enableGradients ? 18 : 2 }}
+                              className={`absolute top-0.5 w-2.5 h-2.5 rounded-none shadow-[0_0_5px_rgba(56,189,248,0.5)] ${enableGradients ? 'bg-[#38bdf8]' : 'bg-[#475569]'}`}
+                            />
+                          </button>
+                        </div>
+                        
+                        <div className="flex items-center justify-between pt-3 border-t border-[#334155]">
+                          <div className="flex flex-col">
+                            <span className="text-xs font-bold text-[#cbd5e1] font-mono">Export Protocol</span>
+                            <span className="text-[9px] text-[#94a3b8] font-medium tracking-tight">Toggle PDF layout</span>
+                          </div>
+                          <select 
+                            value={exportStyle}
+                            onChange={(e) => setExportStyle(e.target.value as 'standard'|'drastic'|'fancy'|'theme')}
+                            className="bg-[#1e293b] border border-[#475569] text-xs font-mono font-bold px-2 py-1 rounded-none outline-none text-[#fbbf24] shadow-[0_0_10px_rgba(56,189,248,0.1)]"
+                          >
+                            <option value="standard">Standard</option>
+                            <option value="drastic">Drastic</option>
+                            <option value="fancy">Fancy</option>
+                            <option value="theme">Arcane</option>
+                          </select>
+                        </div>
+
+                        <div className="flex items-center justify-between pt-3 border-t border-[#334155]">
+                          <div className="flex flex-col">
+                            <span className="text-xs font-bold text-[#cbd5e1] font-mono">Visual Memory</span>
+                            <span className="text-[9px] text-[#94a3b8] font-medium tracking-tight">Add & edit images</span>
+                          </div>
+                          <button 
+                            onClick={() => setIsPhotoModeEnabled(!isPhotoModeEnabled)}
+                            className={`w-8 h-4 rounded-none transition-colors relative border ${isPhotoModeEnabled ? 'bg-[#fbbf24]/20 border-[#fbbf24]' : 'bg-[#0f172a] border-[#475569]'}`}
+                          >
+                            <motion.div 
+                              animate={{ x: isPhotoModeEnabled ? 18 : 2 }}
+                              className={`absolute top-0.5 w-2.5 h-2.5 rounded-none shadow-[0_0_5px_rgba(251,191,36,0.5)] ${isPhotoModeEnabled ? 'bg-[#fbbf24]' : 'bg-[#475569]'}`}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="px-6 py-2 border-b border-slate-100 dark:border-slate-800 mb-2">
+                       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">
+                         Document Settings
+                       </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
+                          Zoom Level
+                        </span>
+                        <span
+                          id="export-zoom-text"
+                          className="text-xs font-black text-indigo-600"
+                        >
+                          {zoom}%
+                        </span>
+                      </div>
+                      <input
+                        id="export-zoom-slider"
+                        type="range"
+                        min="25"
+                        max="400"
+                        value={zoom}
+                        onChange={(e) => setZoom(parseInt(e.target.value))}
+                        className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                      />
+                      
+                      <div className="flex items-center justify-between pt-2">
+                        <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Include TOC</span>
+                        <button 
+                          onClick={() => setIncludeToc(!includeToc)}
+                          className={`w-8 h-4 rounded-full transition-colors relative ${includeToc ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'}`}
+                        >
+                          <motion.div 
+                            animate={{ x: includeToc ? 18 : 2 }}
+                            className="absolute top-1 w-2 h-2 rounded-full bg-white shadow-sm"
+                          />
+                        </button>
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex flex-col">
+                          <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Custom Font</span>
+                          <span className="text-[9px] text-slate-400 font-medium tracking-tight mt-1 mb-2">Upload a font file for preview and export</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <input
+                              type="file"
+                              accept=".ttf,.otf,.woff,.woff2"
+                              className="hidden"
+                              id="doc-font-upload"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                  const reader = new FileReader();
+                                  reader.onloadend = () => {
+                                    setUploadedPdfFont({
+                                      name: file.name.split('.')[0],
+                                      dataUrl: reader.result as string,
+                                      fontFamilyName: `CustomFont_${Date.now()}`
+                                    });
+                                  };
+                                  reader.readAsDataURL(file);
+                                }
+                              }}
+                            />
+                            <label
+                              htmlFor="doc-font-upload"
+                              className="flex-1 text-center py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-bold text-[10px] uppercase tracking-wider cursor-pointer hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors"
+                            >
+                              Upload Font
+                            </label>
+                            {uploadedPdfFont && (
+                                <button
+                                  onClick={() => setUploadedPdfFont(null)}
+                                  className="p-2 text-rose-500 bg-rose-50 dark:bg-rose-900/30 hover:bg-rose-100 dark:hover:bg-rose-900/50 rounded-lg transition-colors"
+                                  title="Remove custom font"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                            )}
+                        </div>
+                        {uploadedPdfFont && (
+                            <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-2 truncate">
+                                Active: {uploadedPdfFont.name}
+                            </p>
+                        )}
+                      </div>
+                      
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Include Cover</span>
+                        <button 
+                          onClick={() => setIncludeCover(!includeCover)}
+                          className={`w-8 h-4 rounded-full transition-colors relative ${includeCover ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'}`}
+                        >
+                          <motion.div 
+                            animate={{ x: includeCover ? 18 : 2 }}
+                            className="absolute top-1 w-2 h-2 rounded-full bg-white shadow-sm"
+                          />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex flex-col">
+                          <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Gradient Mode</span>
+                          <span className="text-[9px] text-slate-400 font-medium tracking-tight">Combine sequence colors</span>
+                        </div>
+                        <button 
+                          onClick={() => setEnableGradients(!enableGradients)}
+                          className={`w-8 h-4 rounded-full transition-colors relative ${enableGradients ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'}`}
+                        >
+                          <motion.div 
+                            animate={{ x: enableGradients ? 18 : 2 }}
+                            className="absolute top-1 w-2 h-2 rounded-full bg-white shadow-sm"
+                          />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex flex-col">
+                          <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Export Style</span>
+                          <span className="text-[9px] text-slate-400 font-medium tracking-tight">Toggle PDF layouts</span>
+                        </div>
+                        <select 
+                          value={exportStyle}
+                          onChange={(e) => setExportStyle(e.target.value as 'standard'|'drastic'|'fancy')}
+                          className="bg-slate-100 dark:bg-slate-800 text-xs font-bold px-2 py-1 rounded-md outline-none text-slate-700 dark:text-slate-300"
+                        >
+                          <option value="standard">Standard</option>
+                          <option value="drastic">Drastic</option>
+                          <option value="fancy">Fancy</option>
+                          <option value="theme">Theme Based</option>
+                        </select>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div className="flex flex-col">
+                          <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Photo Mode</span>
+                          <span className="text-[9px] text-slate-400 font-medium tracking-tight">Add & edit images</span>
+                        </div>
+                        <button 
+                          onClick={() => setIsPhotoModeEnabled(!isPhotoModeEnabled)}
+                          className={`w-8 h-4 rounded-full transition-colors relative ${isPhotoModeEnabled ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'}`}
+                        >
+                          <motion.div 
+                            animate={{ x: isPhotoModeEnabled ? 18 : 2 }}
+                            className="absolute top-1 w-2 h-2 rounded-full bg-white shadow-sm"
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  )}
+
+                  <button
+                    id="export-print-btn"
+                    onClick={handlePrint}
+                    className="w-full flex items-center gap-3 px-6 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <Printer className="w-4 h-4" /> Print Document
+                  </button>
+                  <button
+                    onClick={handleDownloadHtml}
+                    className="export-remove w-full flex items-center gap-3 px-6 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <DownloadCloud className="w-4 h-4" /> Download HTML
+                  </button>
+                  <PdfNativeExportButton 
+                    documents={documents} 
+                    themeColor={colorSequence[0]} 
+                    colorSequence={colorSequence}
+                    enableGradients={enableGradients}
+                    includeToc={includeToc}
+                    includeCover={includeCover}
+                    exportStyle={exportStyle}
+                    appTheme={appTheme}
+                    customTheme={
+                      uploadedPdfFont 
+                        ? { 
+                            ...(customTheme.enabled ? customTheme : { 
+                                enabled: false, headingFont: "Inter", bodyFont: "Inter", 
+                                primaryColor: "#4f46e5", secondaryColor: "#6366f1", accentColor: "#818cf8", 
+                                backgroundColor: "#f8fafc", textColor: "#0f172a", fontWeight: "400", 
+                                lineHeight: 1.6, letterSpacing: 0, margins: 40, contentGap: 24 
+                            }), 
+                            customUploadedFont: uploadedPdfFont,
+                            headingFont: uploadedPdfFont.fontFamilyName,
+                            bodyFont: uploadedPdfFont.fontFamilyName
+                          }
+                        : (customTheme.enabled ? customTheme : undefined)
+                    }
+                    isExam={false}
+                  />
+                  <button
+                    id="export-copy-json-btn"
+                    onClick={handleCopyJson}
+                    className="w-full flex items-center gap-3 px-6 py-3 text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <Copy className="w-4 h-4" /> Copy JSON
+                  </button>
+                  <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 px-6">
+                    <button
+                      onClick={onBack}
+                      className="export-remove w-full flex items-center gap-3 py-2 text-sm font-bold text-rose-500 hover:text-rose-600 transition-colors"
+                    >
+                      <RotateCcw className="w-4 h-4" /> Reset Parser
+                    </button>
+                  </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>

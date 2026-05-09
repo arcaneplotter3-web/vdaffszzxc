@@ -1,0 +1,226 @@
+2074:  themeColor,
+2080:  themeColor: ThemeColor;
+2085:  const theme = activeColorThemes[themeColor];
+2191:  theme,
+2196:  theme: PdfCustomTheme;
+2197:  onUpdate: (theme: PdfCustomTheme) => void;
+2206:        onUpdate({ ...theme, logo: reader.result as string });
+2253:                {theme.logo ? (
+2255:                    src={theme.logo}
+2277:                {theme.logo && (
+2279:                    onClick={() => onUpdate({ ...theme, logo: undefined })}
+2300:                      ...theme,
+2305:                  className={`p-4 rounded-2xl border-2 text-left transition-all ${theme.headingFont === pair.heading ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20" : "border-slate-100 dark:border-slate-800 hover:border-slate-200"}`}
+2340:                    value={theme.primaryColor}
+2342:                      onUpdate({ ...theme, primaryColor: e.target.value })
+2347:                    {theme.primaryColor}
+2358:                    value={theme.secondaryColor}
+2360:                      onUpdate({ ...theme, secondaryColor: e.target.value })
+2365:                    {theme.secondaryColor}
+2376:                    value={theme.accentColor}
+2378:                      onUpdate({ ...theme, accentColor: e.target.value })
+2383:                    {theme.accentColor}
+2394:                    value={theme.backgroundColor}
+2396:                      onUpdate({ ...theme, backgroundColor: e.target.value })
+2401:                    {theme.backgroundColor}
+2412:                    value={theme.textColor}
+2414:                      onUpdate({ ...theme, textColor: e.target.value })
+2419:                    {theme.textColor}
+2438:                    {theme.fontWeight}
+2442:                  value={theme.fontWeight}
+2444:                    onUpdate({ ...theme, fontWeight: e.target.value })
+2463:                    {theme.lineHeight}
+2471:                  value={theme.lineHeight}
+2474:                      ...theme,
+2487:                    {theme.letterSpacing}px
+2495:                  value={theme.letterSpacing}
+2498:                      ...theme,
+2520:                    {theme.margins}px
+2528:                  value={theme.margins}
+2530:                    onUpdate({ ...theme, margins: parseInt(e.target.value) })
+2541:                    {theme.contentGap}px
+2549:                  value={theme.contentGap}
+2551:                    onUpdate({ ...theme, contentGap: parseInt(e.target.value) })
+2561:              onClick={() => onUpdate({ ...theme, enabled: !theme.enabled })}
+2562:              className={`px-8 py-3 rounded-2xl font-black uppercase tracking-widest text-sm transition-all ${theme.enabled ? "bg-indigo-600 text-white shadow-lg shadow-indigo-500/40" : "bg-slate-100 text-slate-400 hover:bg-slate-200"}`}
+2564:              {theme.enabled ? "Custom Theme Active" : "Enable Custom Theme"}
+2598:  setPdfTheme: (theme: PdfTheme) => void;
+2626:  const [exportStyle, setExportStyle] = useState<'standard'|'drastic'|'fancy'|'theme'>(() => {
+2628:    return (saved as 'standard'|'drastic'|'fancy'|'theme') || 'standard';
+2891:        const theme = window.pdfTheme;
+2892:        const colorThemes = window.allColorThemes[theme];
+2927:            const oldThemeName = group.getAttribute('data-current-theme');
+2930:            // Always update if gradients are enabled or if theme changed (because sequence might have shifted)
+2967:            const oldThemeJson = group.getAttribute('data-applied-theme-json');
+2990:             group.setAttribute('data-current-theme', newThemeName);
+2991:            group.setAttribute('data-applied-theme-json', JSON.stringify(newTheme));
+3055:                    const isBrutalist = theme === 'brutalist';
+3100:        function showModal(title, content, themeColor = 'indigo', label = 'Information') {
+3108:          const t = colorThemes[themeColor] || colorThemes.indigo;
+3178:          const themeColor = trigger.getAttribute('data-theme') || 'indigo';
+3179:          const t = colorThemes[themeColor] || colorThemes.indigo;
+3320:            showModal('Quick Quiz', quizHtml, themeColor, 'Quick Quiz');
+3364:             showModal(text, photoHtml, themeColor, 'Interactive Photo');
+3379:            showModal(title, content, themeColor, label);
+4138:                            onChange={(e) => setExportStyle(e.target.value as 'standard'|'drastic'|'fancy'|'theme')}
+4144:                            <option value="theme">Arcane</option>
+4296:                          <option value="theme">Theme Based</option>
+4334:                    themeColor={colorSequence[0]} 
+4413:              themeColor={colorSequence[0] || "indigo"}
+4453:              // Apply custom theme overrides if enabled
+4474:                  data-current-theme={baseTheme}
+4475:                  data-applied-theme-json={JSON.stringify(t)}
+4740:                                theme={JSON.stringify(t) as any as ThemeColor}
+4815:  theme,
+4820:  theme: ThemeColor;
+4826:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+4836:        data-theme={theme}
+4902:                      theme={theme}
+5201:  theme,
+5206:  theme: ThemeColor;
+5212:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5237:      data-theme={theme}
+5265:            theme={theme}
+5282:  theme,
+5287:  theme: ThemeColor;
+5293:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5307:      data-theme={theme}
+5352:              theme={theme}
+5365:  theme,
+5370:  theme: ThemeColor;
+5375:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5401:      data-theme={theme}
+5414:      <MarkdownRenderer content={content} theme={theme} pdfTheme={pdfTheme} />
+5422:  theme,
+5427:  theme: ThemeColor;
+5433:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5443:        data-theme={theme}
+5506:                      theme={theme}
+5526:  theme,
+5534:  theme: ThemeColor;
+5545:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5687:                          theme={theme}
+5707:  theme,
+5712:  theme: ThemeColor;
+5718:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5737:        data-theme={theme}
+5852:  theme,
+5857:  theme: ThemeColor;
+5863:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5873:        data-theme={theme}
+5952:  theme,
+5957:  theme: ThemeColor;
+5963:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+5981:        data-theme={theme}
+6094:  theme,
+6099:  theme: ThemeColor;
+6105:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6115:        data-theme={theme}
+6180:                      theme={theme}
+6208:  theme,
+6214:  theme: ThemeColor;
+6220:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6229:      data-theme={theme}
+6263:  theme,
+6267:  theme: ThemeColor;
+6327:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6334:      data-theme={theme}
+6371:  theme,
+6375:  theme: ThemeColor;
+6415:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6422:      data-theme={theme}
+6511:  theme,
+6517:  theme: ThemeColor;
+6525:  const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+6550:        data-theme={theme}
+6672:    theme,
+6679:    theme: ThemeColor;
+6686:    const t = (typeof theme === 'string' && theme.startsWith('{')) 
+6687:      ? JSON.parse(theme as string) 
+6688:      : activeColorThemes[theme as keyof typeof activeColorThemes];
+6690:    // More robust theme name detection for the CSS variable class
+6691:    let activeThemeName = (typeof theme === 'string' && !theme.startsWith('{') && !theme.startsWith('#') && !theme.startsWith('text-')) 
+6692:      ? theme 
+6700:    const themeClass = activeThemeName ? `theme-${activeThemeName}` : '';
+6760:                      theme={theme}
+6771:                      theme={theme}
+6784:                    theme={theme}
+6801:                      theme={theme}
+6812:                      theme={theme}
+6825:                    theme={theme}
+6837:                    theme={theme}
+6849:                    theme={theme}
+6867:                      theme={theme}
+6879:                      theme={theme}
+6892:                    theme={theme}
+6904:                    theme={theme}
+6921:                    theme={theme}
+6956:                          theme={theme}
+6976:      [t.highlight, theme, pdfTheme],
+6981:        className={`markdown-content ${themeClass}`} 
+6984:          '--accent-color': (typeof theme === 'string' && theme.startsWith('#')) ? theme : 
+7001:                    theme={theme}
+7023:                    theme={theme}
+7185:    theme,
+7191:    theme: ThemeColor;
+7198:    const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+7210:        data-theme={theme}
+7211:        data-theme-bg={t.bg}
+7212:        data-theme-border={t.border}
+7251:                  theme={theme}
+7298:                  theme={theme}
+7321:    theme,
+7327:    theme: ThemeColor;
+7333:    const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+7341:              theme={theme}
+7356:    theme,
+7366:    theme: ThemeColor;
+7376:    const t = (typeof theme === 'string' && theme.startsWith('{')) ? JSON.parse(theme as string) : activeColorThemes[theme as keyof typeof activeColorThemes];
+7407:                theme={theme}
+7457:                    theme={theme}
+7515:                    theme={theme}
+7562:                  theme={theme}
+7601:                  theme={theme}
+7655:                  theme={theme}
+7697:                  theme={theme}
+7721:                  theme={theme}
+7755:                  theme={theme}
+7772:              theme={theme}
+7782:              theme={theme}
+7828:                  theme={theme}
+7871:                    theme={theme}
+7902:                theme={theme}
+7975:                  theme={theme}
+8052:                  theme={theme}
+8113:                  theme={theme}
+8200:                  theme={theme}
+8327:                  theme={theme}
+8405:                      theme={theme}
+8481:                      theme={theme}
+8564:                  theme={theme}
+8654:                            theme={theme}
+8839:                theme={theme}
+8893:                theme={theme}
+8934:                theme={theme}
+8975:                theme={theme}
+9030:                theme={theme}
+9070:                theme={theme}
+9092:                theme={theme}
+9128:                theme={theme}
+9145:            theme={theme}
+9155:            theme={theme}
+9180:              theme={theme}
+9207:              theme={theme}
+9234:              theme={theme}
+9302:                  theme={theme}
+9365:                theme={theme}
+9421:                theme={theme}
+9475:                theme={theme}
+9566:                theme={theme}
+9613:                    theme={theme}
+9667:                    theme={theme}
+9743:                  theme={theme}
+9825:                          theme={theme}
+12961:                                      theme={activeGroup.augmentations[activeGroup.currentIndex].color as any || "amber"}
+13239:                              theme={activeGroup.augmentations[activeGroup.currentIndex].color as any || "rose"}
+13315:                              theme={activeGroup.augmentations[activeGroup.currentIndex].color as any || "violet"}

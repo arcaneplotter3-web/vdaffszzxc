@@ -1,0 +1,84 @@
+  docColors: { main: string, light: string, dark: string },
+}> = ({ block, docColors, isExam }) => {
+            borderLeftColor: docColors.main,
+          borderBottomColor: docColors.main,
+              color: isSubtitle ? docColors.main : '#0f172a',
+          borderColor: docColors.main,
+          backgroundColor: docColors.light,
+          <View style={{ backgroundColor: docColors.main, paddingVertical: 8, paddingHorizontal: 16 }}>
+            <DrasticRichText text={content} baseStyle={{ ...textStyle, color: docColors.dark, fontSize: 13, fontWeight: 700 }} />
+          borderColor: docColors.main,
+          backgroundColor: docColors.light,
+          <View style={{ position: 'absolute', top: 0, right: 0, backgroundColor: docColors.main, paddingHorizontal: 6, paddingVertical: 2 }}>
+          <Text style={{ fontWeight: 800, fontSize: 14, color: docColors.dark, marginBottom: 8, textTransform: 'uppercase' }}>
+          <DrasticRichText text={content} baseStyle={{ ...textStyle, color: docColors.dark, fontWeight: 500 }} />
+          borderLeftColor: docColors.main,
+          <View style={{ position: 'absolute', left: -5, top: 15, width: 8, height: 8, borderRadius: 4, backgroundColor: docColors.main }} />
+          <Text style={{ fontWeight: 700, fontSize: 10, color: docColors.main, marginBottom: 4, letterSpacing: 2, textTransform: 'uppercase' }}>
+          backgroundColor: docColors.light,
+          borderColor: docColors.main
+          <Text style={{ fontSize: 24, fontWeight: 800, color: docColors.main, marginRight: 12 }}>*</Text>
+            <Text style={{ fontWeight: 800, fontSize: 9, color: docColors.dark, letterSpacing: 1, marginBottom: 2 }}>PRO_TIP</Text>
+            <DrasticRichText text={content} baseStyle={{ ...textStyle, color: docColors.dark, fontWeight: 600 }} />
+          borderColor: docColors.main,
+          backgroundColor: docColors.light
+          <Text style={{ fontFamily: 'Courier', fontSize: 10, color: docColors.dark, marginBottom: 6, fontWeight: 700 }}>
+          <DrasticRichText text={content} baseStyle={{ ...textStyle, fontFamily: 'Courier', color: docColors.dark, fontSize: 11 }} />
+          backgroundColor: docColors.main,
+          borderLeftColor: docColors.main
+          <Text style={{ fontWeight: 800, fontSize: 10, color: docColors.main, marginBottom: 4, letterSpacing: 1, textTransform: 'uppercase' }}>
+          borderTopColor: docColors.main, 
+          borderLeftColor: docColors.main,
+          backgroundColor: docColors.light
+          <Text style={{ fontWeight: 700, fontSize: 10, marginBottom: 8, letterSpacing: 2, color: docColors.dark, textAlign: isRtl ? 'right' : 'left', textTransform: 'uppercase' }}>
+          <DrasticRichText text={content} baseStyle={{...textStyle, color: docColors.dark}} />
+        <View style={{ marginBottom: 12, flexDirection: isListSplit ? 'row' : 'column', flexWrap: 'wrap', paddingLeft: 10, borderLeftWidth: 2, borderLeftColor: docColors.light }}>
+                  <View style={{ width: 4, height: 4, backgroundColor: docColors.main, borderRadius: 2 }} />
+                backgroundColor: block.items!.length > 3 ? '#ffffff' : docColors.light,
+                borderColor: docColors.light,
+                borderLeftColor: docColors.main,
+                  backgroundColor: docColors.main, 
+            borderColor: docColors.light,
+          <View style={{ position: 'absolute', top: 0, bottom: 0, left: vocabIsRtl ? 'auto' : 0, right: vocabIsRtl ? 0 : 'auto', width: 4, backgroundColor: docColors.main }} />
+          <View style={{ width: '35%', padding: 12, backgroundColor: docColors.light, paddingLeft: vocabIsRtl ? 12 : 16, paddingRight: vocabIsRtl ? 16 : 12 }}>
+            <Text style={{ fontSize: 8, color: docColors.dark, textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4, fontWeight: 700 }}>VOCAB // TERM</Text>
+            <DrasticRichText text={block.term || ''} baseStyle={{ fontWeight: 800, fontSize: 13, textAlign: vocabIsRtl ? 'right' : 'left', color: docColors.dark }} />
+          <View style={{ width: '65%', padding: 12, borderLeftWidth: vocabIsRtl ? 0 : 1, borderRightWidth: vocabIsRtl ? 1 : 0, borderColor: docColors.light, justifyContent: 'center' }}>
+        <View wrap={false} style={{ marginVertical: 24, padding: 24, backgroundColor: docColors.dark, position: 'relative', overflow: 'hidden', borderRadius: 4 }}>
+            <Text style={{ fontSize: 64, color: docColors.main, opacity: 0.4, fontFamily: 'Times-Roman', fontWeight: 700, lineHeight: 1 }}>"</Text>
+                 <DrasticBlockRenderer block={child} docColors={docColors} isExam={isExam} />
+        <View wrap={false} style={{ marginBottom: 16, borderRadius: 4, overflow: 'hidden', borderWidth: 1, borderColor: docColors.main }}>
+            <View style={{ flexDirection: 'row', backgroundColor: docColors.main }}>
+                <View key={i} style={{ flex: 1, padding: 10, borderRightWidth: i !== block.columns!.length - 1 ? 1 : 0, borderColor: docColors.dark }}>
+            <View key={rI} style={{ flexDirection: 'row', backgroundColor: rI % 2 === 0 ? docColors.light : '#ffffff', borderBottomWidth: rI !== block.rows!.length - 1 ? 1 : 0, borderColor: docColors.light }}>
+                <View key={cI} style={{ flex: 1, padding: 10, borderRightWidth: cI !== row.length - 1 ? 1 : 0, borderColor: docColors.light }}>
+            borderColor: docColors.dark
+            {block.language && <Text style={{ fontSize: 9, color: docColors.main, textTransform: 'uppercase', fontWeight: 800, letterSpacing: 1 }}>SYS.{block.language}</Text>}
+            borderColor: docColors.main,
+           <View style={{ width: 36, backgroundColor: docColors.main, justifyContent: 'center', alignItems: 'center' }}>
+             <Text style={{ fontSize: 8, color: docColors.dark, fontWeight: 800, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 1 }}>QUESTION // FRONT</Text>
+             <View style={{ height: 2, backgroundColor: docColors.light, marginBottom: 12 }} />
+             <Text style={{ fontSize: 8, color: docColors.dark, fontWeight: 800, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 1 }}>ANSWER // BACK</Text>
+            borderColor: docColors.main, 
+            backgroundColor: docColors.light, 
+            <Text style={{ fontSize: 10, color: docColors.dark, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 2 }}>[ INPUT RESPONSE REQUIRED ]</Text>
+            <View style={{ width: 30, height: 4, backgroundColor: docColors.dark }} />
+              <View key={line} style={{ height: 1, backgroundColor: docColors.dark, opacity: 0.3 }} />
+          <View wrap={false} style={{ marginVertical: 16, alignSelf: 'center', width: block.imageWidth ? `${block.imageWidth}%` : '100%', maxWidth: '100%', borderWidth: 4, borderColor: docColors.light, padding: 4, backgroundColor: '#ffffff' }}>
+              <View style={{ backgroundColor: docColors.light, padding: 8, marginTop: 4 }}>
+                <Text style={{ fontSize: 9, color: docColors.dark, textAlign: 'center', textTransform: 'uppercase', fontWeight: 800, letterSpacing: 1 }}>
+            <View style={{ height: 2, flex: 1, backgroundColor: docColors.light }} />
+            <Text style={{ marginHorizontal: 15, color: docColors.main, fontWeight: 800, fontSize: 14 }}>***</Text>
+            <View style={{ height: 2, flex: 1, backgroundColor: docColors.light }} />
+const TableOfContentsDrastic = ({ documents, docColors }: { documents: PdfDocument[], docColors: { main: string, light: string, dark: string } }) => {
+         <Line x1="20" y1="20" x2="60" y2="20" stroke={docColors.main} strokeWidth="2" opacity="0.6" />
+         <Line x1="20" y1="20" x2="20" y2="60" stroke={docColors.main} strokeWidth="2" opacity="0.6" />
+         <Rect x="25" y="25" width="6" height="6" fill={docColors.main} opacity="0.8" />
+         <Line x1="575" y1="822" x2="535" y2="822" stroke={docColors.main} strokeWidth="2" opacity="0.6" />
+         <Line x1="575" y1="822" x2="575" y2="782" stroke={docColors.main} strokeWidth="2" opacity="0.6" />
+         <Rect x="564" y="811" width="6" height="6" fill={docColors.main} opacity="0.8" />
+         <Circle cx="595" cy="421" r="230" fill="transparent" stroke={docColors.light} strokeWidth="2" opacity="0.4" />
+      <Text style={[styles.tocTitle, { borderLeftColor: docColors.main }]}>INDEX_</Text>
+            <Text style={[styles.tocPageNum, { color: docColors.main }]}>{String(item.page).padStart(3, '0')}</Text>
+      {includeToc && documents.length > 0 && <TableOfContentsDrastic documents={documents} docColors={tColors} />}
+                docColors={tColors}

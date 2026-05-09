@@ -1,0 +1,111 @@
+                    className={`w-8 h-8 ${t.bg} border-4 border-black shrink-0`}
+              className={`text-sm font-black text-black uppercase tracking-[0.2em] border-4 border-black ${t.bgLight} p-4 inline-block shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
+              className={`border-8 border-black p-12 ${t.bgLight} shadow-[20px_20px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden my-12 group w-full max-w-4xl mx-auto`}
+                className={`absolute top-0 right-0 w-48 h-48 ${t.bg} opacity-10 transform rotate-45 translate-x-24 -translate-y-24 group-hover:translate-x-20 group-hover:-translate-y-20 transition-transform`}
+                <div className={`w-8 h-8 ${t.bg} border-4 border-black`} />
+              className={`${t.bgMedium} p-20 border-[12px] border-black ${t.shadow} my-20 relative overflow-hidden group w-full max-w-4xl mx-auto dark`}
+              className={`border-[12px] border-black ${t.bgLight} shadow-[24px_24px_0px_0px_rgba(0,0,0,1)] overflow-hidden my-12 relative group w-full max-w-4xl mx-auto`}
+                  <div className={`w-4 h-12 ${t.bg}`} />
+                  className={`p-6 ${t.bg} border-8 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]`}
+                className={`absolute -bottom-12 -right-12 w-32 h-32 ${t.bg} border-[12px] border-black flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-transform`}
+                      className={`absolute inset-0 ${t.bg} border-[6px] border-black transform translate-x-3 translate-y-3`}
+                      className={`absolute -left-4 top-0 w-2 h-full ${t.bg} opacity-20`}
+              className={`border-[12px] border-black ${t.bgLight} shadow-[32px_32px_0px_0px_rgba(0,0,0,1)] p-16 my-16 relative group overflow-hidden w-full max-w-4xl mx-auto`}
+                className={`absolute top-4 right-4 px-6 py-2 ${t.bg} text-white font-black text-xs uppercase tracking-[0.4em] border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
+              className={`border-[12px] border-black shadow-[40px_40px_0px_0px_rgba(0,0,0,1)] overflow-x-auto ${t.bgLight} my-16 relative w-full max-w-4xl mx-auto`}
+                    className={`${t.bg} text-white border-b-[12px] border-black`}
+                      className={`border-b-[12px] border-black last:border-0 ${i % 2 === 0 ? "bg-white" : t.bgLight} hover:bg-black hover:text-white transition-colors group`}
+                className={`w-12 h-12 rounded-2xl ${t.bg} text-white flex items-center justify-center shadow-lg`}
+                  className={`mt-[clamp(0.25rem,0.5vmin,0.5rem)] shrink-0 w-[clamp(1.5rem,4vmin,3rem)] h-[clamp(1.5rem,4vmin,3rem)] rounded-full flex items-center justify-center font-black text-[clamp(0.875rem,2vmin,1.5rem)] border ${t.bg} text-white`}
+              className={`h-1 w-[clamp(3rem,8vmin,6rem)] mx-auto mb-[clamp(0.5rem,1.5vmin,1.5rem)] rounded-full ${t.bg}`}
+                <thead className={`sticky top-0 z-10 ${t.bg} text-white`}>
+            className={`p-[clamp(1.5rem,4vmin,3rem)] my-12 rounded-3xl bg-gradient-to-br from-${t.bg.split("-")[1]}-500/10 to-transparent border border-${t.border.split("-")[1]}-500/20 shadow-lg w-full max-w-5xl`}
+            modalHeader.classList.add(t.bg);
+            modalCloseBtn.classList.add(t.bg);
+                      className={`absolute inset-0 ${t.bg} opacity-10 blur-[120px] pointer-events-none -z-10`}
+                      className={`relative mb-24 overflow-hidden ${false ? `border-[12px] border-black ${t.bgLight} p-16 shadow-[24px_24px_0px_0px_rgba(0,0,0,1)] transform -rotate-1` : false ? `border-2 ${t.border} bg-slate-950/80 p-20 rounded-[4rem] shadow-[0_0_50px_rgba(0,0,0,0.5)]` : ""}`}
+                            style={{ backgroundImage: t.bgPattern }}
+                          className={`${false ? `w-32 h-32 ${t.bg} text-white flex items-center justify-center text-7xl font-black border-8 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transform rotate-3` : false ? "w-32 h-32 " + t.bg + " flex items-center justify-center text-white text-6xl font-black rounded-[2.5rem] shadow-[0_0_30px_rgba(var(--color-accent),0.4)] group-hover:rotate-[360deg] transition-transform duration-1000" : "w-24 h-24 " + t.bg + " flex items-center justify-center text-white text-5xl font-black rounded-3xl shadow-2xl " + t.shadow + " group-hover:rotate-12 transition-transform duration-500"}`}
+                              className={`h-1 w-20 ${t.bg} ${false ? t.glow : "border-2 border-black"}`}
+                          className={`absolute top-0 left-0 w-full h-4 ${t.bg}`}
+                            style={{ backgroundImage: t.bgPattern }}
+                              className={`w-4 h-4 ${false ? t.bg + " border-2 border-black" : false ? "rounded-full " + t.bg + " " + t.glow : "rounded-full " + t.bg}`}
+                className={`p-6 sm:p-8 ${t.bg} text-white relative overflow-hidden shrink-0`}
+                    className={`w-1 h-full min-h-[3rem] sm:min-h-[4rem] ${t.bg} rounded-full opacity-20`}
+                    className={`w-full sm:w-auto px-8 py-3 ${false ? "bg-black text-white border-4 border-black hover:bg-white hover:text-black" : false ? "bg-indigo-600 text-white rounded-2xl shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:scale-105 active:scale-95" : t.bg + " text-white rounded-xl sm:rounded-2xl shadow-lg hover:scale-105 active:scale-95"} transition-all text-sm sm:text-base font-black uppercase tracking-widest`}
+        : `${t.bgLight} ${t.text} ring-2 ${t.border}`;
+            : "border-2 " + t.borderLight + " " + t.bgLight + " rounded-3xl"
+            className={`${false ? `w-14 h-14 ${t.bg} border-4 border-white text-white shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]` : false ? `w-12 h-12 rounded-xl border-2 ${t.border} ${t.bg} text-white shadow-[0_0_15px_rgba(var(--color-accent),0.5)]` : "w-10 h-10 rounded-2xl " + t.bg + " text-white shadow-lg"} flex items-center justify-center shrink-0 transition-transform ${isExpanded ? "rotate-180" : ""}`}
+          className={`px-4 py-2 ${false ? `${t.accent} text-black border-4 border-white shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]` : false ? `border ${t.border} ${t.text} bg-white/5` : t.bg + " text-white"} text-xs font-black rounded-none uppercase tracking-[0.3em] hidden sm:block`}
+            : t.bg + " text-white rounded-full shadow-lg"
+            ? `p-1 ${t.bg} border-2 border-white`
+                className={`p-6 sm:p-8 ${t.bg} text-white relative overflow-hidden shrink-0`}
+                    className={`w-1 h-full min-h-[3rem] sm:min-h-[4rem] ${t.bg} rounded-full opacity-20`}
+                className={`p-6 sm:p-8 ${t.bg} text-white relative overflow-hidden shrink-0`}
+                      className={`px-6 py-3 ${false ? "bg-black text-white border-2 border-black hover:bg-white hover:text-black" : false ? "bg-indigo-600 text-white rounded-xl shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:scale-105" : t.bg + " text-white rounded-xl shadow-lg hover:scale-105"} active:scale-95 transition-all text-sm font-black uppercase tracking-widest`}
+                        className={`w-1 h-full min-h-[3rem] sm:min-h-[4rem] ${t.bg} rounded-full opacity-20`}
+          className={`ml-1.5 text-[9px] font-black uppercase tracking-[0.2em] px-1.5 py-0.5 rounded-md ${t.bg} text-white shadow-sm`}
+                className={`absolute top-0 right-0 w-32 h-32 ${t.bg} opacity-5 rounded-full -mr-16 -mt-16`}
+                    className={`p-3 rounded-2xl ${t.bg} text-white shadow-lg`}
+                      className={`p-1.5 rounded-lg ${t.bgLight} ${t.text} opacity-0 group-hover/item:opacity-100 transition-all hover:scale-110 active:scale-95`}
+                <div className={`h-1 w-12 ${t.bg} rounded-full opacity-30`} />
+                      className={`p-1.5 rounded-lg ${t.bgLight} ${t.text} opacity-0 group-hover/item:opacity-100 transition-all hover:scale-110 active:scale-95`}
+          className={`ml-1.5 text-[9px] font-black uppercase tracking-[0.2em] px-1.5 py-0.5 rounded-md ${t.bg} text-white shadow-sm`}
+                className={`absolute top-0 right-0 w-32 h-32 ${t.bg} opacity-5 rounded-full -mr-16 -mt-16`}
+                    className={`p-3 rounded-2xl ${t.bg} text-white shadow-lg`}
+                    className={`p-3 rounded-2xl ${t.bgLight} ${t.text} hover:scale-110 active:scale-95 transition-all shadow-sm`}
+                <div className={`h-1 w-12 ${t.bg} rounded-full opacity-30`} />
+                    className={`absolute bottom-4 right-4 p-2 rounded-xl ${t.bg} text-white opacity-0 group-hover/guide:opacity-100 transition-all hover:scale-110 active:scale-95 shadow-lg`}
+          className={`ml-1.5 text-[9px] font-black uppercase tracking-[0.2em] px-1.5 py-0.5 rounded-md ${t.bg} text-white shadow-sm`}
+                className={`absolute top-0 right-0 w-64 h-64 ${t.bg} opacity-5 rounded-full -mr-32 -mt-32`}
+                    className={`p-4 rounded-[1.5rem] ${t.bg} text-white shadow-xl ${t.shadow}`}
+      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 ${t.border} ${t.bgLight} mx-1 align-middle`}
+        className={`p-1.5 rounded-lg ${t.bg} text-white hover:scale-110 transition-transform`}
+      className={`my-8 p-6 rounded-[2rem] border-4 ${t.border} ${t.bgLight} shadow-xl`}
+                        ? `border-${t.bg.split("-")[1]}-500 bg-white dark:bg-slate-800 shadow-md scale-105`
+                        ? `border-${t.bg.split("-")[1]}-500 bg-white dark:bg-slate-800 shadow-md scale-105`
+                className={`absolute top-0 right-0 w-32 h-32 ${t.bg} opacity-5 rounded-full -mr-16 -mt-16`}
+                    className={`p-3 rounded-2xl ${t.bg} text-white shadow-lg`}
+        data-theme-bg={t.bg}
+            className={`absolute inset-0 backface-hidden rounded-[2.5rem] border-4 ${t.border} ${t.bg} flex flex-col items-center justify-center p-8 text-center shadow-xl rotate-y-180`}
+                className={`absolute -inset-4 ${t.bg} opacity-20 transform skew-x-12 -rotate-1 group-hover:skew-x-0 group-hover:rotate-0 transition-transform duration-500`}
+                  className={`absolute -top-6 -right-6 w-16 h-16 ${t.bg} border-8 border-black flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
+              className={`relative mb-10 group border-4 border-black p-6 ${t.bgLight} shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]`}
+                className={`absolute left-0 top-0 bottom-0 w-2 ${t.bg} opacity-0 group-hover:opacity-100 transition-opacity`}
+                  className={`w-6 h-6 ${t.bg} mb-4 border-4 border-black`}
+                className={`relative ${t.bg} text-white p-8 border-4 border-black ${t.shadow} transform hover:-translate-y-1 hover:-translate-x-1 transition-transform`}
+              className={`text-sm font-black text-black uppercase tracking-[0.2em] border-4 border-black ${t.bgLight} p-4 inline-block shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
+              className={`relative border-[12px] border-black p-16 ${t.bg} ${t.shadow} transform rotate-1 my-20 overflow-hidden group`}
+              className={`border-8 border-black p-12 ${t.bgLight} shadow-[20px_20px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden my-12 group`}
+                className={`absolute top-0 right-0 w-48 h-48 ${t.bg} opacity-10 transform rotate-45 translate-x-24 -translate-y-24 group-hover:translate-x-20 group-hover:-translate-y-20 transition-transform`}
+                  className={`w-8 h-8 ${t.bg} border-4 border-black`}
+              className={`${t.bgMedium} p-20 border-[12px] border-black ${t.shadow} my-20 relative overflow-hidden group dark`}
+              className={`border-[12px] border-black ${t.bgLight} shadow-[24px_24px_0px_0px_rgba(0,0,0,1)] overflow-hidden my-12 relative group`}
+                    className={`w-4 h-12 ${t.bg}`}
+                  className={`p-6 ${t.bg} border-8 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]`}
+                className={`absolute -bottom-12 -right-12 w-32 h-32 ${t.bg} border-[12px] border-black flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-transform`}
+                  className={`relative flex gap-10 items-center ${t.bgLight} border-8 border-black p-10 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transform ${i % 2 === 0 ? "rotate-1" : "-rotate-1"} hover:rotate-0 transition-transform group`}
+                    className={`w-16 h-16 ${t.bg} border-[10px] border-black shrink-0 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center group-hover:scale-110 transition-transform`}
+                      className={`absolute inset-0 ${t.bg} border-4 border-black transform translate-x-2 translate-y-2`}
+                      className={`absolute -left-3 top-0 w-1.5 h-full ${t.bg} opacity-20`}
+              className={`border-[12px] border-black ${t.bgLight} shadow-[32px_32px_0px_0px_rgba(0,0,0,1)] p-16 my-16 relative group overflow-hidden`}
+                className={`absolute top-4 right-4 px-6 py-2 ${t.bg} text-white font-black text-xs uppercase tracking-[0.4em] border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`}
+              className={`border-[12px] border-black shadow-[40px_40px_0px_0px_rgba(0,0,0,1)] overflow-x-auto ${t.bgLight} my-16 relative`}
+                    className={`${t.bg} text-white border-b-[12px] border-black`}
+                      className={`border-b-[12px] border-black last:border-0 ${i % 2 === 0 ? "bg-white" : t.bgLight} hover:bg-black hover:text-white transition-colors group`}
+              className={`absolute -left-12 top-1/2 -translate-y-1/2 w-8 h-1 ${t.bg} hidden sm:block`}
+              className={`h-1 w-24 ${t.bg} opacity-20 mt-2 rounded-full`}
+                  className={`px-3 py-1 ${t.bg} text-white text-[10px] font-black rounded-full uppercase tracking-widest`}
+            className={`${t.bgLight} border-2 ${t.borderLight} p-8 rounded-[2.5rem] relative overflow-hidden group`}
+              className={`absolute top-0 right-0 w-32 h-32 ${t.bg} opacity-5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700`}
+                className={`w-10 h-10 rounded-2xl ${t.bg} text-white flex items-center justify-center shadow-lg ${t.shadow}`}
+            className={`${t.bgLight} border-4 ${t.border} p-8 rounded-[2rem] relative overflow-hidden`}
+                className={`w-12 h-12 rounded-full ${t.bg} text-white flex items-center justify-center animate-bounce shadow-xl ${t.shadow}`}
+              className={`absolute top-0 left-1/2 -translate-x-1/2 w-1 h-12 ${t.bg} opacity-20`}
+              className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-12 ${t.bg} opacity-20`}
+                  className={`mt-2 w-4 h-4 rounded-lg ${t.bg} rotate-45 group-hover:rotate-90 transition-transform shadow-lg ${t.shadow} shrink-0`}
+              className={`absolute left-[23px] top-8 bottom-8 w-1.5 ${t.bg} opacity-10 rounded-full`}
+                  className={`w-12 h-12 rounded-2xl ${t.bg} text-white flex items-center justify-center font-black text-xl z-10 shadow-xl ${t.shadow} group-hover:scale-110 transition-transform`}
+                  className={`${t.bg} text-white`}
+                    className={`group hover:${t.bgLight} transition-colors`}
+                          ? `${opt.bg} ${opt.border} opacity-100`

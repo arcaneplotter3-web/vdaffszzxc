@@ -1,0 +1,852 @@
+2071-const TableOfContents = ({
+2072-  documents,
+2073:  pdfTheme,
+2074-  themeColor,
+2075-  onClose,
+--
+2077-}: {
+2078-  documents: PdfDocument[];
+2079:  pdfTheme: PdfTheme;
+2080-  themeColor: ThemeColor;
+2081-  onClose: () => void;
+--
+2192-  onUpdate,
+2193-  onClose,
+2194:  pdfTheme,
+2195-}: {
+2196-  theme: PdfCustomTheme;
+2197-  onUpdate: (theme: PdfCustomTheme) => void;
+2198-  onClose: () => void;
+2199:  pdfTheme: PdfTheme;
+2200-}) => {
+2201-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+--
+2585-  onBack,
+2586-  setDarkMode,
+2587:  pdfTheme,
+2588-  setPdfTheme,
+2589-  isPhotoModeEnabled,
+--
+2595-  onBack: () => void;
+2596-  setDarkMode?: (dark: boolean) => void;
+2597:  pdfTheme: PdfTheme;
+2598-  setPdfTheme: (theme: PdfTheme) => void;
+2599-  isPhotoModeEnabled: boolean;
+--
+2739-      setDarkMode(true);
+2740-    }
+2741:  }, [pdfTheme, setDarkMode]);
+2742-
+2743-  const [colorSequence, setColorSequence] = useState<ThemeColor[]>(() => {
+--
+2765-
+2766-  const activeColorThemes =
+2767:    pdfTheme === "brutalist"
+2768-        ? brutalistColorThemes
+2769-        : colorThemes;
+--
+2824-
+2825-    const scriptContent = `
+2826:      window.pdfTheme = ${JSON.stringify(pdfTheme)};
+2827-      window.allColorThemes = {
+2828-        modern: ${JSON.stringify(colorThemesBase)},
+--
+2833-          if (prop && prop.startsWith('custom-')) {
+2834-            const hex = '#' + prop.replace('custom-', '');
+2835:            if (window.pdfTheme === 'brutalist') {
+2836-              return {
+2837-                text: "text-black dark:text-white",
+--
+2889-        const colorBtns = document.querySelectorAll('.export-color-btn');
+2890-        const docContent = document.getElementById('export-document-content');
+2891:        const theme = window.pdfTheme;
+2892-        const colorThemes = window.allColorThemes[theme];
+2893-
+--
+3020-        if (colorList) {
+3021-          function updateColorList() {
+3022:            const currentThemes = window.allColorThemes[window.pdfTheme];
+3023-            colorList.innerHTML = window.colorSequence.map((color, idx) => \`
+3024-              <div class="flex items-center gap-2 p-2 bg-slate-50 dark:bg-slate-800 rounded-lg group">
+--
+3952-                          key={t}
+3953-                          onClick={() => setPdfTheme && setPdfTheme(t)}
+3954:                          className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${pdfTheme === t ? "bg-indigo-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200"} group-[.visual-liquid-glass]/liquid-glass:!bg-white/5 group-[.visual-liquid-glass]/liquid-glass:!border group-[.visual-liquid-glass]/liquid-glass:!border-white/10 group-[.visual-liquid-glass]/liquid-glass:!text-white/60 group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!bg-white group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!text-indigo-900 group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!border-white group-[.visual-liquid-glass]/liquid-glass:[&.bg-indigo-600]:!shadow-xl`}
+3955-                        >
+3956-                          {t}
+--
+4410-            <TableOfContents
+4411-              documents={documents}
+4412:              pdfTheme={pdfTheme}
+4413-              themeColor={colorSequence[0] || "indigo"}
+4414-              onClose={() => setShowToc(false)}
+--
+4431-            {Object.entries(groupedDocs).map(([groupName, docs], gIdx) => {
+4432-              const baseTheme = colorSequence[gIdx % colorSequence.length] || "indigo";
+4433:              const activeColorThemes = pdfTheme === "brutalist" ? brutalistColorThemes : colorThemes;
+4434-              let t = { ...activeColorThemes[baseTheme] };
+4435-
+--
+4740-                                theme={JSON.stringify(t) as any as ThemeColor}
+4741-                                keywords={keywords}
+4742:                                pdfTheme={pdfTheme}
+4743-                                customTheme={
+4744-                                  customTheme.enabled ? customTheme : undefined
+--
+4814-  explanation,
+4815-  theme,
+4816:  pdfTheme = "modern",
+4817-}: {
+4818-  text: string;
+4819-  explanation: string;
+4820-  theme: ThemeColor;
+4821:  pdfTheme?: PdfTheme;
+4822-  key?: any;
+4823-}) => {
+--
+4830-      <span
+4831-        onClick={() => setIsOpen(true)}
+4832:        className={`explanation-trigger inline-flex items-center cursor-help border-b-4 ${t.border} hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-2 py-0.5 rounded-none font-black text-slate-900 dark:text-white mx-1 ${pdfTheme === 'brutalist' ? "bg-white dark:bg-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]" : pdfTheme === 'liquid-glass' ? "bg-slate-900/50 text-indigo-100 border-indigo-500/50 shadow-[0_0_10px_rgba(99,102,241,0.2)]" : ""} group-[.visual-liquid-glass]/liquid-glass:!border-b group-[.visual-liquid-glass]/liquid-glass:!border-white/40 group-[.visual-liquid-glass]/liquid-glass:!font-majestic group-[.visual-liquid-glass]/liquid-glass:!font-normal group-[.visual-liquid-glass]/liquid-glass:!italic group-[.visual-liquid-glass]/liquid-glass:!text-white group-[.visual-liquid-glass]/liquid-glass:hover:!bg-white/10`}
+4833-        data-interactive="explanation"
+4834-        data-text={text}
+--
+4838-        {text}
+4839-        <Sparkles
+4840:          className={`w-4 h-4 ml-2 ${t.text} ${pdfTheme === 'liquid-glass' ? "animate-pulse" : ""}`}
+4841-        />
+4842-      </span>
+--
+4868-                  <div className="flex items-center gap-3 mb-2">
+4869-                    <div
+4870:                      className={`${pdfTheme === 'brutalist' ? "w-10 h-10 bg-white border-4 border-black text-black" : pdfTheme === 'liquid-glass' ? "w-10 h-10 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 text-white" : "w-8 h-8 sm:w-10 sm:h-10 bg-white/20 backdrop-blur-md rounded-lg sm:rounded-xl text-white"} flex items-center justify-center`}
+4871-                    >
+4872-                      <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+--
+4901-                      content={explanation}
+4902-                      theme={theme}
+4903:                      pdfTheme={pdfTheme}
+4904-                    />
+4905-                  </div>
+--
+4908-                  <button
+4909-                    onClick={() => setIsOpen(false)}
+4910:                    className={`w-full sm:w-auto px-8 py-3 ${pdfTheme === 'brutalist' ? "bg-black text-white border-4 border-black hover:bg-white hover:text-black" : pdfTheme === 'liquid-glass' ? "bg-indigo-600 text-white rounded-2xl shadow-[0_0_20px_rgba(79,70,229,0.4)] hover:scale-105 active:scale-95" : t.bg + " text-white rounded-xl sm:rounded-2xl shadow-lg hover:scale-105 active:scale-95"} transition-all text-sm sm:text-base font-black uppercase tracking-widest`}
+4911-                  >
+4912-                    Got it, Teacher!
+--
+5200-  secret,
+5201-  theme,
+5202:  pdfTheme = "modern",
+5203-}: {
+5204-  label: string;
+5205-  secret: string;
+5206-  theme: ThemeColor;
+5207:  pdfTheme?: PdfTheme;
+5208-  key?: any;
+5209-}) => {
+--
+5213-
+5214-  const revealedClasses =
+5215:    pdfTheme === 'brutalist'
+5216-      ? `bg-white border-4 border-black text-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transform -rotate-1`
+5217:      : pdfTheme === 'liquid-glass'
+5218-        ? `bg-slate-900/80 ${t.text} ring-1 ${t.border} shadow-[0_0_15px_rgba(var(--color-accent),0.3)]`
+5219-        : `${t.bgLight} ${t.text} ring-2 ${t.border}`;
+5220-
+5221-  const unrevealedClasses =
+5222:    pdfTheme === 'brutalist'
+5223-      ? `bg-white border-4 border-black text-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:scale-105 hover:bg-yellow-300 transition-all`
+5224:      : pdfTheme === 'liquid-glass'
+5225-        ? "bg-slate-950 text-indigo-400/50 border border-indigo-500/20 shadow-[inset_0_0_20px_rgba(79,70,229,0.1)]"
+5226-        : "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-2 border-dashed border-slate-300 dark:border-slate-700";
+--
+5252-        </span>
+5253-        <div
+5254:          className={`p-1 rounded-full ${pdfTheme === 'brutalist' ? "bg-white text-black" : "bg-white/10"}`}
+5255-        >
+5256-          <Eye className="w-3 h-3 sm:w-4 sm:h-4 animate-pulse" />
+--
+5264-            content={secret}
+5265-            theme={theme}
+5266:            pdfTheme={pdfTheme}
+5267-          />
+5268-        </div>
+5269-        <div
+5270:          className={`p-1 rounded-full ${pdfTheme === 'brutalist' ? "bg-black text-white" : "bg-black/10"}`}
+5271-        >
+5272-          <EyeOff className="w-3 h-3 sm:w-4 sm:h-4" />
+--
+5281-  content,
+5282-  theme,
+5283:  pdfTheme = "modern",
+5284-}: {
+5285-  title: string;
+5286-  content: string;
+5287-  theme: ThemeColor;
+5288:  pdfTheme?: PdfTheme;
+5289-  key?: any;
+5290-}) => {
+--
+5296-    <div
+5297-      className={`expandable-container my-8 ${
+5298:        pdfTheme === 'brutalist'
+5299-          ? `border-8 border-black bg-white shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] transform rotate-1`
+5300:          : pdfTheme === 'liquid-glass'
+5301-            ? `border-2 ${t.border} bg-[#0a0a1a]/60 backdrop-blur-md rounded-[2rem] shadow-[0_0_30px_rgba(0,0,0,0.3)]`
+5302-            : "border-2 " + t.borderLight + " " + t.bgLight + " rounded-3xl"
+--
+5313-          setIsExpanded(!isExpanded);
+5314-        }}
+5315:        className={`expandable-header w-full flex items-center justify-between p-6 sm:p-10 ${pdfTheme === 'brutalist' ? "bg-black text-white" : pdfTheme === 'liquid-glass' ? "bg-white/5 hover:bg-white/10" : "hover:bg-white/50 dark:hover:bg-slate-800/50"} transition-colors`}
+5316-      >
+5317-        <div className="flex items-center gap-6">
+--
+5346-        >
+5347-          <div
+5348:            className={`prose dark:prose-invert max-w-none ${pdfTheme === 'brutalist' ? "text-black font-black text-xl leading-tight" : pdfTheme === 'liquid-glass' ? "text-indigo-100 font-medium font-serif" : "text-slate-600 dark:text-slate-100 font-medium"} leading-relaxed text-base sm:text-lg group-[.visual-liquid-glass]/liquid-glass:!text-white`}
+5349-          >
+5350-            <MarkdownRenderer
+5351-              content={content}
+5352-              theme={theme}
+5353:              pdfTheme={pdfTheme}
+5354-            />
+5355-          </div>
+--
+5364-  content,
+5365-  theme,
+5366:  pdfTheme = "modern",
+5367-}: {
+5368-  type: string;
+5369-  content: string;
+5370-  theme: ThemeColor;
+5371:  pdfTheme?: PdfTheme;
+5372-  key?: any;
+5373-}) => {
+--
+5390-    <span
+5391-      className={`badge-overlay inline-flex items-center gap-3 px-4 py-1.5 ${
+5392:        pdfTheme === 'brutalist'
+5393-          ? `bg-black text-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transform rotate-2`
+5394:          : pdfTheme === 'liquid-glass'
+5395-            ? `bg-slate-900/80 ${t.text} border ${t.border} rounded-lg shadow-[0_0_10px_rgba(var(--color-accent),0.3)]`
+5396-            : t.bg + " text-white rounded-full shadow-lg"
+--
+5412-        {getIcon()}
+5413-      </div>
+5414:      <MarkdownRenderer content={content} theme={theme} pdfTheme={pdfTheme} />
+5415-    </span>
+5416-  );
+--
+5421-  definition,
+5422-  theme,
+5423:  pdfTheme = "modern",
+5424-}: {
+5425-  term: string;
+5426-  definition?: string;
+5427-  theme: ThemeColor;
+5428:  pdfTheme?: PdfTheme;
+5429-  key?: any;
+5430-}) => {
+--
+5437-      <span
+5438-        onClick={() => setIsOpen(true)}
+5439:        className={`term-trigger inline-flex items-center cursor-pointer border-b-4 ${t.border} hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-2 py-0.5 rounded-none font-black text-slate-900 dark:text-white mx-1 ${pdfTheme === 'brutalist' ? "bg-white dark:bg-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]" : pdfTheme === 'liquid-glass' ? "bg-slate-900/50 text-indigo-100 border-indigo-500/50 shadow-[0_0_10px_rgba(99,102,241,0.2)]" : ""} group-[.visual-liquid-glass]/liquid-glass:!border-b group-[.visual-liquid-glass]/liquid-glass:!border-white/40 group-[.visual-liquid-glass]/liquid-glass:!font-majestic group-[.visual-liquid-glass]/liquid-glass:!font-normal group-[.visual-liquid-glass]/liquid-glass:!italic group-[.visual-liquid-glass]/liquid-glass:!text-white group-[.visual-liquid-glass]/liquid-glass:hover:!bg-white/10`}
+5440-        data-interactive="term"
+5441-        data-term={term}
+--
+5445-        {term}
+5446-        <Info
+5447:          className={`w-4 h-4 ml-2 ${t.text} ${pdfTheme === 'liquid-glass' ? "animate-pulse" : ""}`}
+5448-        />
+5449-      </span>
+--
+5463-              animate={{ scale: 1, y: 0 }}
+5464-              exit={{ scale: 0.9, y: 20 }}
+5465:              className={`${pdfTheme === 'brutalist' ? "bg-white border-8 border-black shadow-[16px_16px_0px_0px_rgba(0,0,0,1)]" : pdfTheme === 'liquid-glass' ? "bg-slate-950 border-2 border-indigo-500/30 shadow-[0_0_50px_rgba(0,0,0,0.5)] rounded-[2.5rem]" : "bg-white dark:bg-slate-900 rounded-[1.5rem] sm:rounded-[2.5rem] shadow-2xl border border-slate-100 dark:border-slate-800"} w-full max-w-lg overflow-hidden flex flex-col group-[.visual-liquid-glass]/liquid-glass:!bg-transparent group-[.visual-liquid-glass]/liquid-glass:backdrop-blur-3xl group-[.visual-liquid-glass]/liquid-glass:!border-none group-[.visual-liquid-glass]/liquid-glass:!shadow-none group-[.visual-liquid-glass]/liquid-glass:liquid-glass-modal`}
+5466-              onClick={(e) => e.stopPropagation()}
+5467-            >
+--
+5472-                  <div className="flex items-center gap-3 mb-2">
+5473-                    <div
+5474:                      className={`${pdfTheme === 'brutalist' ? "w-10 h-10 bg-white border-4 border-black text-black" : pdfTheme === 'liquid-glass' ? "w-10 h-10 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 text-white" : "w-8 h-8 sm:w-10 sm:h-10 bg-white/20 backdrop-blur-md rounded-lg sm:rounded-xl text-white"} flex items-center justify-center`}
+5475-                    >
+5476-                      <Info className="w-5 h-5 sm:w-6 sm:h-6" />
+--
+5505-                      content={definition || "No definition available."}
+5506-                      theme={theme}
+5507:                      pdfTheme={pdfTheme}
+5508-                    />
+5509-                  </div>
+--
+5526-  theme,
+5527-  onPhotoUpdate,
+5528:  pdfTheme = "modern",
+5529-}: {
+5530-  text: string;
+--
+5534-  theme: ThemeColor;
+5535-  onPhotoUpdate?: (url: string | null) => void;
+5536:  pdfTheme?: PdfTheme;
+5537-  key?: any;
+5538-}) => {
+--
+5573-      <span
+5574-        onClick={() => setIsOpen(true)}
+5575:        className={`photo-upload-trigger inline-flex items-center cursor-pointer border-b-4 ${t.border} hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-2 py-0.5 rounded-none font-black text-slate-900 dark:text-white mx-1 ${pdfTheme === 'brutalist' ? "bg-white dark:bg-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]" : pdfTheme === 'liquid-glass' ? "bg-slate-900/50 text-indigo-100 border-indigo-500/50 shadow-[0_0_10px_rgba(99,102,241,0.2)]" : ""}`}
+5576-        data-interactive="photo-upload"
+5577-        data-text={text}
+--
+5609-                  <div className="flex items-center gap-3 mb-2">
+5610-                    <div
+5611:                      className={`${pdfTheme === 'brutalist' ? "w-10 h-10 bg-white border-4 border-black text-black" : pdfTheme === 'liquid-glass' ? "w-10 h-10 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 text-white" : "w-8 h-8 sm:w-10 sm:h-10 bg-white/20 backdrop-blur-md rounded-lg sm:rounded-xl text-white"} flex items-center justify-center`}
+5612-                    >
+5613-                      <ImagePlus className="w-5 h-5 sm:w-6 sm:h-6" />
+--
+5681-                      />
+5682-                      <div
+5683:                        className={`prose dark:prose-invert max-w-none ${pdfTheme === 'brutalist' ? "text-black font-black" : pdfTheme === 'liquid-glass' ? "text-indigo-100 font-medium" : "text-slate-600 dark:text-slate-300 font-medium"} leading-relaxed text-sm sm:text-base group-[.visual-liquid-glass]/liquid-glass:!text-white`}
+5684-                      >
+5685-                        <MarkdownRenderer
+5686-                          content={explanation}
+5687-                          theme={theme}
+5688:                          pdfTheme={pdfTheme}
+5689-                        />
+5690-                      </div>
+--
+5706-  translation,
+5707-  theme,
+5708:  pdfTheme = "modern",
+5709-}: {
+5710-  text: string;
+5711-  translation: string;
+5712-  theme: ThemeColor;
+5713:  pdfTheme?: PdfTheme;
+5714-  key?: any;
+5715-}) => {
+--
+5851-  correction,
+5852-  theme,
+5853:  pdfTheme = "modern",
+5854-}: {
+5855-  text: string;
+5856-  correction: string;
+5857-  theme: ThemeColor;
+5858:  pdfTheme?: PdfTheme;
+5859-  key?: any;
+5860-}) => {
+--
+5951-  pronunciation,
+5952-  theme,
+5953:  pdfTheme = "modern",
+5954-}: {
+5955-  text: string;
+5956-  pronunciation: string;
+5957-  theme: ThemeColor;
+5958:  pdfTheme?: PdfTheme;
+5959-  key?: any;
+5960-}) => {
+--
+6093-  detail,
+6094-  theme,
+6095:  pdfTheme = "modern",
+6096-}: {
+6097-  text: string;
+6098-  detail: string;
+6099-  theme: ThemeColor;
+6100:  pdfTheme?: PdfTheme;
+6101-  key?: any;
+6102-}) => {
+--
+6179-                      content={detail}
+6180-                      theme={theme}
+6181:                      pdfTheme={pdfTheme}
+6182-                    />
+6183-                  </div>
+--
+6207-  explanation,
+6208-  theme,
+6209:  pdfTheme = "modern",
+6210-}: {
+6211-  correct: string;
+--
+6213-  explanation: string;
+6214-  theme: ThemeColor;
+6215:  pdfTheme?: PdfTheme;
+6216-  key?: any;
+6217-}) => {
+--
+6262-  phrase,
+6263-  theme,
+6264:  pdfTheme = "modern",
+6265-}: {
+6266-  phrase: string;
+6267-  theme: ThemeColor;
+6268:  pdfTheme?: PdfTheme;
+6269-  key?: any;
+6270-}) => {
+--
+6370-  pairs,
+6371-  theme,
+6372:  pdfTheme = "modern",
+6373-}: {
+6374-  pairs: { term: string; def: string }[];
+6375-  theme: ThemeColor;
+6376:  pdfTheme?: PdfTheme;
+6377-  key?: any;
+6378-}) => {
+--
+6510-  correctIndex,
+6511-  theme,
+6512:  pdfTheme = "modern",
+6513-}: {
+6514-  question: string;
+--
+6516-  correctIndex: number;
+6517-  theme: ThemeColor;
+6518:  pdfTheme?: PdfTheme;
+6519-  key?: any;
+6520-}) => {
+--
+6671-    content,
+6672-    theme,
+6673:    pdfTheme = "modern",
+6674-    keywords = {},
+6675-    onUpdate,
+--
+6678-    content: string;
+6679-    theme: ThemeColor;
+6680:    pdfTheme?: PdfTheme;
+6681-    keywords?: Record<string, string>;
+6682-    onUpdate?: (newContent: string) => void;
+--
+6759-                      pairs={pairs}
+6760-                      theme={theme}
+6761:                      pdfTheme={pdfTheme}
+6762-                    />,
+6763-                  );
+--
+6770-                      definition={defParts.join("|")}
+6771-                      theme={theme}
+6772:                      pdfTheme={pdfTheme}
+6773-                    />,
+6774-                  );
+--
+6783-                    definition={defParts.join("|")}
+6784-                    theme={theme}
+6785:                    pdfTheme={pdfTheme}
+6786-                  />,
+6787-                );
+--
+6800-                      explanation={explanation}
+6801-                      theme={theme}
+6802:                      pdfTheme={pdfTheme}
+6803-                    />,
+6804-                  );
+--
+6811-                      secret={secretParts.join("|") || label}
+6812-                      theme={theme}
+6813:                      pdfTheme={pdfTheme}
+6814-                    />,
+6815-                  );
+--
+6824-                    phrase={phrase}
+6825-                    theme={theme}
+6826:                    pdfTheme={pdfTheme}
+6827-                  />,
+6828-                );
+--
+6836-                    content={contentParts.join("|") || ""}
+6837-                    theme={theme}
+6838:                    pdfTheme={pdfTheme}
+6839-                  />,
+6840-                );
+--
+6848-                    content={contentParts.join("|") || type}
+6849-                    theme={theme}
+6850:                    pdfTheme={pdfTheme}
+6851-                  />,
+6852-                );
+--
+6866-                      correctIndex={correctIndex}
+6867-                      theme={theme}
+6868:                      pdfTheme={pdfTheme}
+6869-                    />,
+6870-                  );
+--
+6878-                      explanation={explanationParts.join("|") || ""}
+6879-                      theme={theme}
+6880:                      pdfTheme={pdfTheme}
+6881-                    />,
+6882-                  );
+--
+6891-                    translation={translationParts.join("|") || ""}
+6892-                    theme={theme}
+6893:                    pdfTheme={pdfTheme}
+6894-                  />,
+6895-                );
+--
+6903-                    pronunciation={pronunciationParts.join("|") || ""}
+6904-                    theme={theme}
+6905:                    pdfTheme={pdfTheme}
+6906-                  />,
+6907-                );
+--
+6920-                    originalMarkup={tPart}
+6921-                    theme={theme}
+6922:                    pdfTheme={pdfTheme}
+6923-                    onPhotoUpdate={(newUrl) => {
+6924-                      if (onUpdate) {
+--
+6955-                          definition={keywords[matchedKeyword]}
+6956-                          theme={theme}
+6957:                          pdfTheme={pdfTheme}
+6958-                        />,
+6959-                      );
+--
+6974-        return finalParts;
+6975-      },
+6976:      [t.highlight, theme, pdfTheme],
+6977-    );
+6978-
+--
+7000-                    detail={d.join("|")}
+7001-                    theme={theme}
+7002:                    pdfTheme={pdfTheme}
+7003-                  />
+7004-                );
+--
+7022-                    correction={c.join("|")}
+7023-                    theme={theme}
+7024:                    pdfTheme={pdfTheme}
+7025-                  />
+7026-                );
+--
+7184-    block,
+7185-    theme,
+7186:    pdfTheme = "modern",
+7187-    customTheme,
+7188-    keywords = {},
+--
+7190-    block: PdfBlock;
+7191-    theme: ThemeColor;
+7192:    pdfTheme?: PdfTheme;
+7193-    customTheme?: PdfCustomTheme;
+7194-    keywords?: Record<string, string>;
+--
+7250-                  content={frontContent}
+7251-                  theme={theme}
+7252:                  pdfTheme={pdfTheme}
+7253-                  customTheme={customTheme}
+7254-                  keywords={keywords}
+--
+7297-                  content={backContent}
+7298-                  theme={theme}
+7299:                  pdfTheme={pdfTheme}
+7300-                  customTheme={customTheme}
+7301-                  keywords={keywords}
+--
+7320-    block,
+7321-    theme,
+7322:    pdfTheme = "modern",
+7323-    keywords,
+7324-    customTheme,
+--
+7326-    block: PdfBlock;
+7327-    theme: ThemeColor;
+7328:    pdfTheme?: PdfTheme;
+7329-    keywords?: Record<string, string>;
+7330-    customTheme?: PdfCustomTheme;
+--
+7340-              block={subBlock}
+7341-              theme={theme}
+7342:              pdfTheme={pdfTheme}
+7343-              keywords={keywords}
+7344-              customTheme={customTheme}
+--
+7359-    onUpdate,
+7360-    onSettings,
+7361:    pdfTheme = "modern",
+7362-    customTheme,
+7363-    isEditMode = false,
+--
+7369-    onUpdate?: (newBlock: PdfBlock) => void;
+7370-    onSettings?: () => void;
+7371:    pdfTheme?: PdfTheme;
+7372-    customTheme?: PdfCustomTheme;
+7373-    isEditMode?: boolean;
+--
+7407-                theme={theme}
+7408-                keywords={keywords}
+7409:                pdfTheme={pdfTheme}
+7410-                customTheme={customTheme}
+7411-              />
+--
+7416-    }
+7417-
+7418:    if (pdfTheme === "brutalist") {
+7419-      switch (block.type) {
+7420-        case "heading":
+--
+7456-                    content={block.content || ""}
+7457-                    theme={theme}
+7458:                    pdfTheme={pdfTheme}
+7459-                    customTheme={customTheme}
+7460-                    onUpdate={
+--
+7514-                    content={block.content || ""}
+7515-                    theme={theme}
+7516:                    pdfTheme={pdfTheme}
+7517-                    customTheme={customTheme}
+7518-                    onUpdate={
+--
+7561-                  content={block.content}
+7562-                  theme={theme}
+7563:                  pdfTheme={pdfTheme}
+7564-                  customTheme={customTheme}
+7565-                  onUpdate={
+--
+7600-                  content={block.content}
+7601-                  theme={theme}
+7602:                  pdfTheme={pdfTheme}
+7603-                  customTheme={customTheme}
+7604-                  onUpdate={
+--
+7654-                  content={block.content}
+7655-                  theme={theme}
+7656:                  pdfTheme={pdfTheme}
+7657-                  customTheme={customTheme}
+7658-                  onUpdate={
+--
+7696-                  content={block.content}
+7697-                  theme={theme}
+7698:                  pdfTheme={pdfTheme}
+7699-                  customTheme={customTheme}
+7700-                  onUpdate={
+--
+7720-                  content={block.content}
+7721-                  theme={theme}
+7722:                  pdfTheme={pdfTheme}
+7723-                  customTheme={customTheme}
+7724-                  onUpdate={
+--
+7754-                  content={block.content}
+7755-                  theme={theme}
+7756:                  pdfTheme={pdfTheme}
+7757-                  customTheme={customTheme}
+7758-                  onUpdate={
+--
+7771-              block={block}
+7772-              theme={theme}
+7773:              pdfTheme={pdfTheme}
+7774-              keywords={keywords}
+7775-              customTheme={customTheme}
+--
+7781-              block={block}
+7782-              theme={theme}
+7783:              pdfTheme={pdfTheme}
+7784-              customTheme={customTheme}
+7785-              keywords={keywords}
+--
+7827-                  content={block.content}
+7828-                  theme={theme}
+7829:                  pdfTheme={pdfTheme}
+7830-                  customTheme={customTheme}
+7831-                  onUpdate={
+--
+7870-                    content={block.content}
+7871-                    theme={theme}
+7872:                    pdfTheme={pdfTheme}
+7873-                    customTheme={customTheme}
+7874-                    onUpdate={
+--
+7901-                content={block.content}
+7902-                theme={theme}
+7903:                pdfTheme={pdfTheme}
+7904-                customTheme={customTheme}
+7905-                onUpdate={
+--
+7974-                  content={block.content}
+7975-                  theme={theme}
+7976:                  pdfTheme={pdfTheme}
+7977-                  customTheme={customTheme}
+7978-                  onUpdate={
+--
+8051-                  content={block.content}
+8052-                  theme={theme}
+8053:                  pdfTheme={pdfTheme}
+8054-                  customTheme={customTheme}
+8055-                  onUpdate={
+--
+8112-                  content={block.content}
+8113-                  theme={theme}
+8114:                  pdfTheme={pdfTheme}
+8115-                  customTheme={customTheme}
+8116-                  onUpdate={
+--
+8200-                  theme={theme}
+8201-                  keywords={keywords}
+8202:                  pdfTheme={pdfTheme}
+8203-                  customTheme={customTheme}
+8204-                  onUpdate={
+--
+8327-                  theme={theme}
+8328-                  keywords={keywords}
+8329:                  pdfTheme={pdfTheme}
+8330-                  customTheme={customTheme}
+8331-                  onUpdate={
+--
+8405-                      theme={theme}
+8406-                      keywords={keywords}
+8407:                      pdfTheme={pdfTheme}
+8408-                      customTheme={customTheme}
+8409-                      onUpdate={
+--
+8481-                      theme={theme}
+8482-                      keywords={keywords}
+8483:                      pdfTheme={pdfTheme}
+8484-                      customTheme={customTheme}
+8485-                      onUpdate={
+--
+8564-                  theme={theme}
+8565-                  keywords={keywords}
+8566:                  pdfTheme={pdfTheme}
+8567-                  customTheme={customTheme}
+8568-                  onUpdate={
+--
+8654-                            theme={theme}
+8655-                            keywords={keywords}
+8656:                            pdfTheme={pdfTheme}
+8657-                            customTheme={customTheme}
+8658-                            onUpdate={
+--
+8838-                content={block.content || ""}
+8839-                theme={theme}
+8840:                pdfTheme={pdfTheme}
+8841-                customTheme={customTheme}
+8842-                onUpdate={
+--
+8892-                content={block.content || ""}
+8893-                theme={theme}
+8894:                pdfTheme={pdfTheme}
+8895-                customTheme={customTheme}
+8896-                onUpdate={
+--
+8933-                content={block.content}
+8934-                theme={theme}
+8935:                pdfTheme={pdfTheme}
+8936-                customTheme={customTheme}
+8937-                onUpdate={
+--
+8974-                content={block.content}
+8975-                theme={theme}
+8976:                pdfTheme={pdfTheme}
+8977-                customTheme={customTheme}
+8978-                onUpdate={
+--
+9029-                content={block.content}
+9030-                theme={theme}
+9031:                pdfTheme={pdfTheme}
+9032-                customTheme={customTheme}
+9033-                onUpdate={
+--
+9069-                content={block.content}
+9070-                theme={theme}
+9071:                pdfTheme={pdfTheme}
+9072-                customTheme={customTheme}
+9073-                onUpdate={
+--
+9091-                content={block.content}
+9092-                theme={theme}
+9093:                pdfTheme={pdfTheme}
+9094-                customTheme={customTheme}
+9095-                onUpdate={
+--
+9127-                content={block.content}
+9128-                theme={theme}
+9129:                pdfTheme={pdfTheme}
+9130-                customTheme={customTheme}
+9131-                onUpdate={
+--
+9144-            block={block}
+9145-            theme={theme}
+9146:            pdfTheme={pdfTheme}
+9147-            keywords={keywords}
+9148-            customTheme={customTheme}
+--
+9154-            block={block}
+9155-            theme={theme}
+9156:            pdfTheme={pdfTheme}
+9157-            customTheme={customTheme}
+9158-            keywords={keywords}
+--
+9179-              content={block.content}
+9180-              theme={theme}
+9181:              pdfTheme={pdfTheme}
+9182-              customTheme={customTheme}
+9183-              onUpdate={
+--
+9206-              content={block.content}
+9207-              theme={theme}
+9208:              pdfTheme={pdfTheme}
+9209-              customTheme={customTheme}
+9210-              onUpdate={
+--
+9233-              content={block.content}
+9234-              theme={theme}
+9235:              pdfTheme={pdfTheme}
+9236-              customTheme={customTheme}
+9237-              onUpdate={
+--
+9301-                  content={block.content}
+9302-                  theme={theme}
+9303:                  pdfTheme={pdfTheme}
+9304-                  customTheme={customTheme}
+9305-                  onUpdate={
+--
+9364-                content={block.content}
+9365-                theme={theme}
+9366:                pdfTheme={pdfTheme}
+9367-                customTheme={customTheme}
+9368-                onUpdate={
+--
+9420-                content={block.content}
+9421-                theme={theme}
+9422:                pdfTheme={pdfTheme}
+9423-                customTheme={customTheme}
+9424-                onUpdate={
+--
+9475-                theme={theme}
+9476-                keywords={keywords}
+9477:                pdfTheme={pdfTheme}
+9478-                customTheme={customTheme ? { ...customTheme, textColor: "#ffffff" } : undefined}
+9479-                onUpdate={
+--
+9566-                theme={theme}
+9567-                keywords={keywords}
+9568:                pdfTheme={pdfTheme}
+9569-                customTheme={customTheme}
+9570-                onUpdate={
+--
+9613-                    theme={theme}
+9614-                    keywords={keywords}
+9615:                    pdfTheme={pdfTheme}
+9616-                    customTheme={customTheme}
+9617-                    onUpdate={
+--
+9667-                    theme={theme}
+9668-                    keywords={keywords}
+9669:                    pdfTheme={pdfTheme}
+9670-                    customTheme={customTheme}
+9671-                    onUpdate={
+--
+9743-                  theme={theme}
+9744-                  keywords={keywords}
+9745:                  pdfTheme={pdfTheme}
+9746-                  customTheme={customTheme}
+9747-                  onUpdate={
+--
+9825-                          theme={theme}
+9826-                          keywords={keywords}
+9827:                          pdfTheme={pdfTheme}
+9828-                          customTheme={customTheme}
+9829-                          onUpdate={
